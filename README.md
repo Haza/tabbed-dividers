@@ -4,6 +4,8 @@ A light, colorful theme for [Obsidian](https://obsidian.md), with a matching dar
 
 The idea comes from the tabbed dividers of a ring binder: the color tells you where you are.
 
+![The five looks of Tabbed Dividers side by side: white, paper, pearl gray, folder tint and dark](images/styles.png)
+
 ![Tabbed Dividers in light mode](images/hero-light.png)
 
 ![Tabbed Dividers in dark mode](images/hero-dark.png)
@@ -27,6 +29,23 @@ The first letter of the folder name decides:
 | Slate | Names starting with `_`, and notes at the root of the vault |
 
 A few names have a fixed color: `Reference`, `References` and `Resources` are blue, `Attachments` and `Assets` are slate. Their French equivalents work too. With two-digit prefixes from `00` to `09`, the second digit decides, so `01 Inbox` and `02 Projects` get different colors.
+
+## Page backgrounds
+
+White too bright? Light mode comes with four backgrounds. White is the default.
+
+| | |
+| --- | --- |
+| **White**<br>![White background](images/page-white.png) | **Paper**, a warm cream<br>![Paper background](images/page-paper.png) |
+| **Pearl gray**, neutral and softer<br>![Pearl gray background](images/page-pearl.png) | **Folder tint**, a very light version of the folder color<br>![Folder tint background](images/page-tint.png) |
+
+To change it:
+
+1. Install and enable the community plugin [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings).
+2. In Obsidian, open **Settings > Style Settings > Tabbed Dividers**.
+3. Choose a **Page background**.
+
+Without the plugin, the background stays white. Dark mode does not change.
 
 ## More screenshots
 

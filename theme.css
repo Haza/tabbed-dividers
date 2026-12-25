@@ -17,6 +17,34 @@ SETTING THE COLOR OF A FOLDER
 See "Customization" in the README: two rules to copy into a CSS snippet.
 */
 
+/* @settings
+
+name: Tabbed Dividers
+id: tabbed-dividers
+settings:
+    -
+        id: td-page
+        title: Page background
+        description: Background of the app in light mode. Dark mode does not change.
+        type: class-select
+        allowEmpty: false
+        default: td-page-white
+        options:
+            -
+                label: White
+                value: td-page-white
+            -
+                label: Paper
+                value: td-page-paper
+            -
+                label: Pearl gray
+                value: td-page-pearl
+            -
+                label: Folder tint
+                value: td-page-tint
+
+*/
+
 /* 1. Palette ------------------------------------------------------------- */
 
 body {
@@ -493,3 +521,65 @@ input[data-task=">"]:checked::after, li[data-task=">"] > input:checked::after, l
 input[data-task="!"]:checked::after, li[data-task="!"] > input:checked::after, li[data-task="!"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v8M12 19v.1'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
 input[data-task="?"]:checked::after, li[data-task="?"] > input:checked::after, li[data-task="?"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9a4 4 0 1 1 5 4c-1 .4-1 1-1 2M12 20v.1'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
 input[data-task="*"]:checked::after, li[data-task="*"] > input:checked::after, li[data-task="*"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
+
+/* 9. Page backgrounds ------------------------------------------------------
+
+   Light mode only, chosen in the Style Settings plugin. Without the plugin,
+   or with "White", none of these rules apply. */
+
+.theme-light.td-page-paper {
+  --color-base-00: #faf5ea;
+  --color-base-05: #f7f1e4;
+  --color-base-10: #f5eee0;
+  --color-base-20: #f2ebdc;
+  --color-base-25: #e9e1cf;
+  --color-base-30: #d9cfb9;
+  --color-base-35: #c8bda6;
+  --callout-mix: #faf5ea;
+  --entry-mix: 26%; --hover-mix: 40%; --active-mix: 58%; /* cream dulls the folder colors */
+}
+
+.theme-light.td-page-pearl {
+  --color-base-00: #f1f3f7;
+  --color-base-05: #eceff4;
+  --color-base-10: #e6e9f0;
+  --color-base-20: #e2e5ed;
+  --color-base-25: #d9dde8;
+  --color-base-30: #cdd2df;
+  --color-base-35: #bbc1d1;
+  --callout-mix: #f1f3f7;
+  --slate-pale: #dbe1ee;
+}
+
+/* Secondary text is slightly darker on these backgrounds */
+.theme-light:is(.td-page-paper, .td-page-pearl, .td-page-tint) {
+  --color-base-50: #575d74;
+  --color-base-60: #525770;
+}
+
+/* The note takes a very light version of the color of its folder. Obsidian
+   computes most of these on body, so they are repeated here. */
+.theme-light.td-page-tint .mod-root .workspace-tabs,
+.theme-light.td-page-tint .mod-root .workspace-leaf,
+.theme-light.td-page-tint .workspace-leaf [class*="folder-color-"] {
+  --background-primary: color-mix(in srgb, var(--td-bright) 13%, #ffffff);
+  --background-primary-alt: color-mix(in srgb, var(--td-bright) 22%, #ffffff);
+  --file-header-background: var(--background-primary);
+  --file-header-background-focused: var(--background-primary);
+  --code-background: var(--background-primary-alt);
+  --checkbox-marker-color: var(--background-primary);
+  --embed-actions-background: color-mix(in srgb, var(--background-primary) 80%, transparent);
+  --canvas-background: var(--background-primary);
+  --mermaid-background: var(--background-primary);
+  --mermaid-surface-alt: var(--background-primary-alt);
+  --search-result-background: var(--background-primary);
+  --bases-table-group-background: var(--background-primary-alt);
+  --bases-table-summary-background: var(--background-primary);
+  --bases-table-cell-background-active: var(--background-primary);
+  --bases-table-cell-background-disabled: var(--background-primary-alt);
+  --bases-cards-background: var(--background-primary);
+  --bases-cards-cover-background: var(--background-primary-alt);
+  --bases-kanban-column-background: var(--background-primary-alt);
+  --bases-kanban-card-background: var(--background-primary);
+}
+.theme-light.td-page-tint .workspace-leaf [class*="folder-color-"] { background-color: var(--background-primary); }
