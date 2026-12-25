@@ -15,6 +15,10 @@ HOW THE COLOR IS CHOSEN
 
 SETTING THE COLOR OF A FOLDER
 See "Customization" in the README: two rules to copy into a CSS snippet.
+
+CHANGING THE COLORS
+With the Style Settings plugin: ready-made palettes, or a color of your own for
+each of the six groups of folders (section 1).
 */
 
 /* @settings
@@ -23,9 +27,99 @@ name: Tabbed Dividers
 id: tabbed-dividers
 settings:
     -
+        id: td-colors
+        title: Folder colors
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: td-palette
+        title: Palette
+        description: The six folder colors, also used in code blocks. Choose Custom to use your own colors below.
+        type: class-select
+        allowEmpty: false
+        default: td-palette-original
+        options:
+            -
+                label: Original
+                value: td-palette-original
+            -
+                label: Vivid
+                value: td-palette-vivid
+            -
+                label: Pastel
+                value: td-palette-pastel
+            -
+                label: Earth
+                value: td-palette-earth
+            -
+                label: Custom
+                value: td-palette-custom
+    -
+        id: td-custom
+        title: Custom colors
+        description: Used when the palette is Custom. The readable shades are computed for you.
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: td-color-coral
+        title: Coral folders
+        description: Names starting with A, F, K, P, W, 1 or 6.
+        type: variable-color
+        format: hex
+        default: '#ff9480'
+        opacity: false
+    -
+        id: td-color-yellow
+        title: Yellow folders
+        description: Names starting with B, G, M, R, X, 2 or 7.
+        type: variable-color
+        format: hex
+        default: '#ffc93c'
+        opacity: false
+    -
+        id: td-color-turquoise
+        title: Turquoise folders
+        description: Names starting with C, H, N, S, V, 3 or 8.
+        type: variable-color
+        format: hex
+        default: '#4fd0c0'
+        opacity: false
+    -
+        id: td-color-violet
+        title: Violet folders
+        description: Names starting with D, I, L, Q, T, Y, 4 or 9.
+        type: variable-color
+        format: hex
+        default: '#b99dff'
+        opacity: false
+    -
+        id: td-color-blue
+        title: Blue folders
+        description: Names starting with E, J, O, U, Z, 0 or 5, and Reference.
+        type: variable-color
+        format: hex
+        default: '#86b8ff'
+        opacity: false
+    -
+        id: td-color-slate
+        title: Slate folders
+        description: Names starting with _, attachments, and notes at the root of the vault.
+        type: variable-color
+        format: hex
+        default: '#b4bed6'
+        opacity: false
+    -
+        id: td-backgrounds
+        title: Backgrounds
+        type: heading
+        level: 1
+        collapsed: false
+    -
         id: td-page
-        title: Page background
-        description: Background of the app in light mode. Dark mode does not change.
+        title: Light background
+        description: Background of the app in light mode.
         type: class-select
         allowEmpty: false
         default: td-page-white
@@ -42,6 +136,26 @@ settings:
             -
                 label: Folder tint
                 value: td-page-tint
+    -
+        id: td-dark
+        title: Dark background
+        description: Background of the app in dark mode.
+        type: class-select
+        allowEmpty: false
+        default: td-dark-night
+        options:
+            -
+                label: Night blue
+                value: td-dark-night
+            -
+                label: Slate
+                value: td-dark-slate
+            -
+                label: Warm brown
+                value: td-dark-brown
+            -
+                label: Folder tint
+                value: td-dark-tint
 
 */
 
@@ -49,18 +163,57 @@ settings:
 
 body {
   --ink: #23263a; /* text on the bright fills, in both modes */
-  --coral-bright: #ff9480; --coral-strong: #a62914; --coral-pale: #ffe4de;
-  --yellow-bright: #ffc93c; --yellow-strong: #754e00; --yellow-pale: #ffefc2;
-  --turquoise-bright: #4fd0c0; --turquoise-strong: #00645b; --turquoise-pale: #d5f4ef;
-  --violet-bright: #b99dff; --violet-strong: #6238b8; --violet-pale: #ebe3ff;
-  --blue-bright: #86b8ff; --blue-strong: #1a55b0; --blue-pale: #dfebff;
-  --slate-bright: #b4bed6; --slate-strong: #3d4a73; --slate-pale: #e6eaf3;
+  --coral-bright: var(--coral-auto-bright, #ff9480); --coral-strong: var(--coral-auto-strong, #a62914); --coral-pale: var(--coral-auto-pale, #ffe4de);
+  --yellow-bright: var(--yellow-auto-bright, #ffc93c); --yellow-strong: var(--yellow-auto-strong, #754e00); --yellow-pale: var(--yellow-auto-pale, #ffefc2);
+  --turquoise-bright: var(--turquoise-auto-bright, #4fd0c0); --turquoise-strong: var(--turquoise-auto-strong, #00645b); --turquoise-pale: var(--turquoise-auto-pale, #d5f4ef);
+  --violet-bright: var(--violet-auto-bright, #b99dff); --violet-strong: var(--violet-auto-strong, #6238b8); --violet-pale: var(--violet-auto-pale, #ebe3ff);
+  --blue-bright: var(--blue-auto-bright, #86b8ff); --blue-strong: var(--blue-auto-strong, #1a55b0); --blue-pale: var(--blue-auto-pale, #dfebff);
+  --slate-bright: var(--slate-auto-bright, #b4bed6); --slate-strong: var(--slate-auto-strong, #3d4a73); --slate-pale: var(--slate-auto-pale, #e6eaf3);
 
   /* Fonts that ship with both Windows and macOS, generic elsewhere. They only
      have two weights, 400 and 700, so the theme never asks for another one. */
   --font-interface-theme: "Trebuchet MS", sans-serif;
   --font-text-theme: "Trebuchet MS", sans-serif;
   --font-monospace-theme: "Courier New", monospace;
+}
+
+/* Palettes and custom colors. A palette gives one source color per group;
+   with Custom, the sources come from Style Settings. The three shades are computed from it, within
+   limits that keep the text readable whatever the color. Without a source (the
+   original palette), these variables are invalid and the shades above apply. */
+
+.td-palette-vivid { --palette-ms: 2ms; --palette-coral: #ff7a66; --palette-yellow: #ffb300; --palette-turquoise: #14c9b0; --palette-violet: #a784ff; --palette-blue: #559fff; --palette-slate: #97a6cf; }
+.td-palette-pastel { --palette-ms: 3ms; --palette-coral: #ffb9ac; --palette-yellow: #ffe191; --palette-turquoise: #a6e3d9; --palette-violet: #d3c5ff; --palette-blue: #b6d3ff; --palette-slate: #d2d8e6; }
+.td-palette-earth { --palette-ms: 4ms; --palette-coral: #dd8c6a; --palette-yellow: #d9ad4c; --palette-turquoise: #8fb891; --palette-violet: #bd93b4; --palette-blue: #8aaec6; --palette-slate: #bfb4a4; }
+.td-palette-custom { --palette-ms: 5ms; --palette-coral: var(--td-color-coral); --palette-yellow: var(--td-color-yellow); --palette-turquoise: var(--td-color-turquoise); --palette-violet: var(--td-color-violet); --palette-blue: var(--td-color-blue); --palette-slate: var(--td-color-slate); }
+
+@supports (color: oklch(from red l c h)) {
+  body {
+    --coral-source: var(--palette-coral);
+    --coral-auto-bright: oklch(from var(--coral-source) clamp(.77, l, .9) min(c, .17) h);
+    --coral-auto-strong: oklch(from var(--coral-source) .42 min(calc(c * 1.4), .15) h);
+    --coral-auto-pale: color-mix(in srgb, var(--coral-auto-bright) 25%, white);
+    --yellow-source: var(--palette-yellow);
+    --yellow-auto-bright: oklch(from var(--yellow-source) clamp(.77, l, .9) min(c, .17) h);
+    --yellow-auto-strong: oklch(from var(--yellow-source) .42 min(calc(c * 1.4), .15) h);
+    --yellow-auto-pale: color-mix(in srgb, var(--yellow-auto-bright) 25%, white);
+    --turquoise-source: var(--palette-turquoise);
+    --turquoise-auto-bright: oklch(from var(--turquoise-source) clamp(.77, l, .9) min(c, .17) h);
+    --turquoise-auto-strong: oklch(from var(--turquoise-source) .42 min(calc(c * 1.4), .15) h);
+    --turquoise-auto-pale: color-mix(in srgb, var(--turquoise-auto-bright) 25%, white);
+    --violet-source: var(--palette-violet);
+    --violet-auto-bright: oklch(from var(--violet-source) clamp(.77, l, .9) min(c, .17) h);
+    --violet-auto-strong: oklch(from var(--violet-source) .42 min(calc(c * 1.4), .15) h);
+    --violet-auto-pale: color-mix(in srgb, var(--violet-auto-bright) 25%, white);
+    --blue-source: var(--palette-blue);
+    --blue-auto-bright: oklch(from var(--blue-source) clamp(.77, l, .9) min(c, .17) h);
+    --blue-auto-strong: oklch(from var(--blue-source) .42 min(calc(c * 1.4), .15) h);
+    --blue-auto-pale: color-mix(in srgb, var(--blue-auto-bright) 25%, white);
+    --slate-source: var(--palette-slate);
+    --slate-auto-bright: oklch(from var(--slate-source) clamp(.77, l, .9) min(c, .17) h);
+    --slate-auto-strong: oklch(from var(--slate-source) .42 min(calc(c * 1.4), .15) h);
+    --slate-auto-pale: color-mix(in srgb, var(--slate-auto-bright) 25%, white);
+  }
 }
 
 .theme-light {
@@ -106,12 +259,12 @@ body {
 }
 
 .theme-dark {
-  --coral-strong: color-mix(in srgb, #ff9480 80%, white); --coral-pale: color-mix(in srgb, #ff9480 22%, #1f2233);
-  --yellow-strong: color-mix(in srgb, #ffc93c 80%, white); --yellow-pale: color-mix(in srgb, #ffc93c 22%, #1f2233);
-  --turquoise-strong: color-mix(in srgb, #4fd0c0 80%, white); --turquoise-pale: color-mix(in srgb, #4fd0c0 22%, #1f2233);
-  --violet-strong: color-mix(in srgb, #b99dff 80%, white); --violet-pale: color-mix(in srgb, #b99dff 22%, #1f2233);
-  --blue-strong: color-mix(in srgb, #86b8ff 80%, white); --blue-pale: color-mix(in srgb, #86b8ff 22%, #1f2233);
-  --slate-strong: color-mix(in srgb, #b4bed6 80%, white); --slate-pale: color-mix(in srgb, #b4bed6 22%, #1f2233);
+  --coral-strong: color-mix(in srgb, var(--coral-bright) 80%, white); --coral-pale: color-mix(in srgb, var(--coral-bright) 22%, var(--pale-mix, #1f2233));
+  --yellow-strong: color-mix(in srgb, var(--yellow-bright) 80%, white); --yellow-pale: color-mix(in srgb, var(--yellow-bright) 22%, var(--pale-mix, #1f2233));
+  --turquoise-strong: color-mix(in srgb, var(--turquoise-bright) 80%, white); --turquoise-pale: color-mix(in srgb, var(--turquoise-bright) 22%, var(--pale-mix, #1f2233));
+  --violet-strong: color-mix(in srgb, var(--violet-bright) 80%, white); --violet-pale: color-mix(in srgb, var(--violet-bright) 22%, var(--pale-mix, #1f2233));
+  --blue-strong: color-mix(in srgb, var(--blue-bright) 80%, white); --blue-pale: color-mix(in srgb, var(--blue-bright) 22%, var(--pale-mix, #1f2233));
+  --slate-strong: color-mix(in srgb, var(--slate-bright) 80%, white); --slate-pale: color-mix(in srgb, var(--slate-bright) 22%, var(--pale-mix, #1f2233));
   --color-base-00: #1a1c29;
   --color-base-05: #1d1f2e;
   --color-base-10: #212333;
@@ -126,6 +279,7 @@ body {
   --color-base-100: #e6e8f0;
   --color-red: #ff7277; --color-red-rgb: 255, 114, 119;
   --text-highlight-bg: #665418;
+  --tag-hover-mix: 5%;
   --selection-mix: 26%; /* any higher and selected secondary text becomes unreadable */
   --entry-mix: 9%; --hover-mix: 18%; --active-mix: 32%; /* file explorer, from a plain entry to the active note */
   --code-background: #2b2e42;
@@ -204,7 +358,7 @@ body { --td-bright: var(--slate-bright); --td-strong: var(--slate-strong); --td-
 .mod-root .workspace-tabs { timeline-scope: --class-coral, --class-yellow, --class-turquoise, --class-violet, --class-blue, --class-slate; }
 .mod-root .workspace-tabs:not(.mod-stacked),
 .mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active {
-  animation: 1ms linear both;
+  animation: var(--palette-ms, 1ms) linear both; /* a new duration restarts the colors when the palette changes */
   animation-name: td-coral, td-yellow, td-turquoise, td-violet, td-blue, td-slate;
   animation-timeline: --class-coral, --class-yellow, --class-turquoise, --class-violet, --class-blue, --class-slate;
 }
@@ -262,7 +416,7 @@ body,
   --tag-color: var(--td-strong);
   --tag-color-hover: var(--td-strong);
   --tag-background: var(--td-pale);
-  --tag-background-hover: color-mix(in srgb, var(--td-bright) 45%, var(--td-pale));
+  --tag-background-hover: color-mix(in srgb, var(--td-bright) var(--tag-hover-mix, 45%), var(--td-pale));
   --pill-color: var(--td-strong);
   --pill-color-hover: var(--td-strong);
   --pill-color-remove: var(--td-strong);
@@ -390,20 +544,22 @@ body {
   --graph-node-attachment: #b98500;
 }
 
-.theme-light {
-  --code-normal: var(--ink);
-  --code-comment: #5a5f78;
-  --code-function: #1a55b0;
-  --code-important: #8f4300;
-  --code-keyword: #9c2563;
-  --code-operator: #a8241b;
-  --code-property: #00645b;
-  --code-punctuation: #4e546d;
-  --code-string: #14603a;
-  --code-tag: #a8241b;
-  --code-value: #6238b8;
-  --code-background: #f1f3f8;
+/* Code takes the folder colors, so it follows the palette */
+body {
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-faint);
+  --code-punctuation: var(--text-muted);
+  --code-keyword: var(--violet-strong);
+  --code-function: var(--blue-strong);
+  --code-property: var(--blue-strong);
+  --code-string: var(--turquoise-strong);
+  --code-value: var(--yellow-strong);
+  --code-tag: var(--coral-strong);
+  --code-operator: var(--coral-strong);
+  --code-important: var(--coral-strong);
 }
+
+.theme-light { --code-background: #f1f3f8; }
 
 .theme-dark { --text-on-accent: #1a1c29; }
 .theme-dark .checkbox-container.is-enabled { --toggle-thumb-color: var(--ink); }
@@ -522,10 +678,18 @@ input[data-task="!"]:checked::after, li[data-task="!"] > input:checked::after, l
 input[data-task="?"]:checked::after, li[data-task="?"] > input:checked::after, li[data-task="?"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9a4 4 0 1 1 5 4c-1 .4-1 1-1 2M12 20v.1'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
 input[data-task="*"]:checked::after, li[data-task="*"] > input:checked::after, li[data-task="*"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
 
+/* Selected text takes the main text color: gray text would be hard to read on
+   the selection. The text layer of a PDF is transparent and must stay so. */
+.markdown-rendered ::selection,
+.markdown-source-view.mod-cm6 ::selection,
+.metadata-container ::selection { color: var(--selected-text, var(--text-normal)); }
+.callout-title { --selected-text: var(--ink); }
+.workspace-leaf-content .pdf-container .textLayer ::selection { color: transparent; }
+
 /* 9. Page backgrounds ------------------------------------------------------
 
-   Light mode only, chosen in the Style Settings plugin. Without the plugin,
-   or with "White", none of these rules apply. */
+   One choice for light mode, one for dark mode, in the Style Settings plugin.
+   Without the plugin, or with "White" and "Night blue", no rule here applies. */
 
 .theme-light.td-page-paper {
   --color-base-00: #faf5ea;
@@ -536,6 +700,7 @@ input[data-task="*"]:checked::after, li[data-task="*"] > input:checked::after, l
   --color-base-30: #d9cfb9;
   --color-base-35: #c8bda6;
   --callout-mix: #faf5ea;
+  --code-background: #f2ebdc;
   --entry-mix: 26%; --hover-mix: 40%; --active-mix: 58%; /* cream dulls the folder colors */
 }
 
@@ -548,7 +713,8 @@ input[data-task="*"]:checked::after, li[data-task="*"] > input:checked::after, l
   --color-base-30: #cdd2df;
   --color-base-35: #bbc1d1;
   --callout-mix: #f1f3f7;
-  --slate-pale: #dbe1ee;
+  --code-background: #e6e9f0;
+  --slate-pale: var(--slate-auto-pale, #dbe1ee);
 }
 
 /* Secondary text is slightly darker on these backgrounds */
@@ -557,13 +723,52 @@ input[data-task="*"]:checked::after, li[data-task="*"] > input:checked::after, l
   --color-base-60: #525770;
 }
 
-/* The note takes a very light version of the color of its folder. Obsidian
+.theme-dark.td-dark-slate {
+  --color-base-00: #1f242b;
+  --color-base-05: #22272f;
+  --color-base-10: #262c34;
+  --color-base-20: #2a3039;
+  --color-base-25: #313843;
+  --color-base-30: #3f4753;
+  --color-base-35: #4c5562;
+  --color-base-40: #66707a;
+  --color-base-50: #a0a9b2;
+  --color-base-60: #abb4bc;
+  --color-base-70: #bec6cd;
+  --color-base-100: #e6eaed;
+  --pale-mix: #1f242b;
+  --callout-mix: #1f242b;
+  --code-background: #2a3039;
+  --background-modifier-message: #4c5562;
+}
+
+.theme-dark.td-dark-brown {
+  --color-base-00: #261e1a;
+  --color-base-05: #2a211d;
+  --color-base-10: #2e2521;
+  --color-base-20: #322924;
+  --color-base-25: #3b302a;
+  --color-base-30: #483d35;
+  --color-base-35: #574a41;
+  --color-base-40: #756659;
+  --color-base-50: #afa297;
+  --color-base-60: #b9ada2;
+  --color-base-70: #cac0b6;
+  --color-base-100: #f0eae4;
+  --pale-mix: #261e1a;
+  --callout-mix: #261e1a;
+  --code-background: #322924;
+  --background-modifier-message: #574a41;
+}
+
+/* The note takes a very light, or very dark, version of the color of its folder. Obsidian
    computes most of these on body, so they are repeated here. */
-.theme-light.td-page-tint .mod-root .workspace-tabs,
-.theme-light.td-page-tint .mod-root .workspace-leaf,
-.theme-light.td-page-tint .workspace-leaf [class*="folder-color-"] {
-  --background-primary: color-mix(in srgb, var(--td-bright) 13%, #ffffff);
-  --background-primary-alt: color-mix(in srgb, var(--td-bright) 22%, #ffffff);
+.theme-dark.td-dark-tint { --tint-mix: 8%; --tint-alt-mix: 13%; --selection-mix: 22%; --color-base-50: #a9aec4; --color-base-60: #b2b7cb; }
+:is(.theme-light.td-page-tint, .theme-dark.td-dark-tint) .mod-root .workspace-tabs,
+:is(.theme-light.td-page-tint, .theme-dark.td-dark-tint) .mod-root .workspace-leaf,
+:is(.theme-light.td-page-tint, .theme-dark.td-dark-tint) .workspace-leaf [class*="folder-color-"] {
+  --background-primary: color-mix(in srgb, var(--td-bright) var(--tint-mix, 13%), var(--color-base-00));
+  --background-primary-alt: color-mix(in srgb, var(--td-bright) var(--tint-alt-mix, 22%), var(--color-base-00));
   --file-header-background: var(--background-primary);
   --file-header-background-focused: var(--background-primary);
   --code-background: var(--background-primary-alt);
@@ -582,4 +787,16 @@ input[data-task="*"]:checked::after, li[data-task="*"] > input:checked::after, l
   --bases-kanban-column-background: var(--background-primary-alt);
   --bases-kanban-card-background: var(--background-primary);
 }
-.theme-light.td-page-tint .workspace-leaf [class*="folder-color-"] { background-color: var(--background-primary); }
+:is(.theme-light.td-page-tint, .theme-dark.td-dark-tint) .workspace-leaf [class*="folder-color-"] { background-color: var(--background-primary); }
+
+/* 10. Style Settings --------------------------------------------------------
+
+   The plugin paints every color button in the last color of the list until the
+   picker has been opened: show each one in its own color. */
+
+.setting-item[data-id="td-color-coral"] { --pcr-color: var(--td-color-coral, #ff9480); }
+.setting-item[data-id="td-color-yellow"] { --pcr-color: var(--td-color-yellow, #ffc93c); }
+.setting-item[data-id="td-color-turquoise"] { --pcr-color: var(--td-color-turquoise, #4fd0c0); }
+.setting-item[data-id="td-color-violet"] { --pcr-color: var(--td-color-violet, #b99dff); }
+.setting-item[data-id="td-color-blue"] { --pcr-color: var(--td-color-blue, #86b8ff); }
+.setting-item[data-id="td-color-slate"] { --pcr-color: var(--td-color-slate, #b4bed6); }

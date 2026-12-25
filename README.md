@@ -30,6 +30,14 @@ The first letter of the folder name decides:
 
 A few names have a fixed color: `Reference`, `References` and `Resources` are blue, `Attachments` and `Assets` are slate. Their French equivalents work too. With two-digit prefixes from `00` to `09`, the second digit decides, so `01 Inbox` and `02 Projects` get different colors.
 
+## Folder color palettes
+
+Four sets of colors to choose from: **Original** (the default), **Vivid**, **Pastel** and **Earth**. Code blocks use the same colors.
+
+![The four palettes: Original and Vivid on top, Pastel and Earth below](images/palettes.png)
+
+With **Custom**, you pick your own color for each of the six groups of folders. The theme works out the lighter and darker shades it needs, so the text stays readable. A color that is very dark or very pale is adjusted for the same reason.
+
 ## Page backgrounds
 
 White too bright? Light mode comes with four backgrounds. White is the default.
@@ -39,13 +47,17 @@ White too bright? Light mode comes with four backgrounds. White is the default.
 | **White**<br>![White background](images/page-white.png) | **Paper**, a warm cream<br>![Paper background](images/page-paper.png) |
 | **Pearl gray**, neutral and softer<br>![Pearl gray background](images/page-pearl.png) | **Folder tint**, a very light version of the folder color<br>![Folder tint background](images/page-tint.png) |
 
-To change it:
+Dark mode has four too. Night blue is the default.
+
+![The four dark backgrounds: Night blue and Slate on top, Warm brown and Folder tint below](images/dark-backgrounds.png)
+
+## Choosing palettes and backgrounds
 
 1. Install and enable the community plugin [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings).
 2. In Obsidian, open **Settings > Style Settings > Tabbed Dividers**.
-3. Choose a **Page background**.
+3. Choose a **Palette**, a **Light background** and a **Dark background**.
 
-Without the plugin, the background stays white. Dark mode does not change.
+Without the plugin, the theme uses the Original palette, White and Night blue.
 
 ## More screenshots
 
@@ -77,7 +89,7 @@ cssclasses: folder-color-coral
 
 Available values: `folder-color-coral`, `folder-color-yellow`, `folder-color-turquoise`, `folder-color-violet`, `folder-color-blue`, `folder-color-slate`.
 
-### Set the color of a folder
+### Set the color of a single folder
 
 Create a CSS snippet with these two rules, then change the folder name and the color name:
 
@@ -100,7 +112,7 @@ Create a CSS snippet with these two rules, then change the folder name and the c
 - The theme finds the active note through the file explorer. When its folder is collapsed, or when it is scrolled far out of view, the note goes back to slate. Turning on **Auto-reveal current file** in the file explorer avoids this, and so does the `cssclasses` property.
 - Fonts are Trebuchet MS and Courier New, which ship with Windows and macOS. Other systems use their default fonts. Nothing is downloaded.
 - Built and tested with Obsidian 1.16.2 on macOS. Windows was only simulated on a Mac, and mobile has not been tested on a real device.
-- In dark mode, selected secondary text has low contrast.
+- Custom palettes change the color of the groups in the table above, not which folder belongs to which group. For a single folder, use the snippet above.
 
 ## License
 
