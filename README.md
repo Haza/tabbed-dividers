@@ -1,6 +1,6 @@
 # Tabbed Dividers
 
-A light, colorful theme for [Obsidian](https://obsidian.md), with a matching dark mode. Every top-level folder has its own color, and the note you are reading takes it on: tab, headings, links, tags and checkboxes.
+A light, colorful theme for [Obsidian](https://obsidian.md), with a matching dark mode. Every top-level folder has its own color, and the note you are reading takes it on: tab, headings, links, tags and checkboxes. In the file explorer, everything inside a folder wears a lighter version of that color.
 
 The idea comes from the tabbed dividers of a ring binder: the color tells you where you are.
 

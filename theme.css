@@ -99,7 +99,7 @@ body {
   --color-red: #ff7277; --color-red-rgb: 255, 114, 119;
   --text-highlight-bg: #665418;
   --selection-mix: 26%; /* any higher and selected secondary text becomes unreadable */
-  --hover-mix: 12%; /* below the active note, which is at 22% */
+  --entry-mix: 9%; --hover-mix: 18%; --active-mix: 32%; /* file explorer, from a plain entry to the active note */
   --code-background: #2b2e42;
   --background-modifier-message: #454a64;
   --scrollbar-thumb-bg: color-mix(in srgb, #e6e8f0 42%, transparent);
@@ -409,17 +409,20 @@ body:not(.is-grabbing) .nav-folder-title:not([data-path*="/"]):hover,
 .nav-folder-title[data-path*="/"],
 body:not(.is-grabbing) .nav-folder-title[data-path*="/"]:hover { color: var(--text-normal); font-weight: 700; }
 
-/* Hover and selection: the folder color, lighter than the active note */
+/* Entries take a lighter version of the color of their top-level folder, in
+   three steps: plain, hover or selected, active note. Files at the root have no folder. */
 .nav-file-title,
 .nav-folder-title[data-path*="/"] {
-  --nav-item-background-hover: color-mix(in srgb, var(--td-bright) var(--hover-mix, 20%), transparent);
-  --nav-item-background-selected: color-mix(in srgb, var(--td-bright) 34%, transparent);
+  --nav-item-background-hover: color-mix(in srgb, var(--td-bright) var(--hover-mix, 32%), transparent);
+  --nav-item-background-selected: color-mix(in srgb, var(--td-bright) var(--hover-mix, 32%), transparent);
 }
+
+:where(.nav-file-title, .nav-folder-title)[data-path*="/"] { background-color: color-mix(in srgb, var(--td-bright) var(--entry-mix, 16%), transparent); }
 
 .nav-file-title.is-active,
 body:not(.is-grabbing) .nav-file-title.is-active:hover {
   color: var(--text-normal);
-  background-color: var(--td-pale);
+  background-color: color-mix(in srgb, var(--td-bright) var(--active-mix, 52%), transparent);
   font-weight: 700;
 }
 
